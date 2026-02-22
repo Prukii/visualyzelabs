@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink:           #0D0B09;
+  --surface:       #1A1612;
+  --surface-2:     #26201A;
+  --border:        #2E2820;
+  --gold:          #C9851D;
+  --gold-light:    #E8AF5A;
+  --gold-dim:      rgba(201, 133, 29, 0.14);
+  --teal:          #E8AF5A;
+  --teal-dim:      rgba(232, 175, 90, 0.10);
+  --cream:         #FAF7F2;
+  --cream-border:  #E5DDD0;
+  --text:          #EDE8DF;
+  --text-muted:    #7A6E60;
+  --text-light:    #1A1612;
+  --text-light-muted: #6B5E50;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ink);
+  color: var(--text);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+/* ── Font utilities ─────────────────────────────────── */
+.font-display {
+  font-family: var(--font-cormorant), "Georgia", serif;
+}
+
+.font-label {
+  font-family: var(--font-dm-mono), "Courier New", monospace;
+}
+
+/* ── Keyframe animations ────────────────────────────── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px)   rotate(1.5deg); }
+  50%       { transform: translateY(-14px) rotate(1.5deg); }
+}
+
+@keyframes shimmerGold {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes marqueeLeft {
+  from { transform: translateX(0);    }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.9; }
+}
+
+/* ── Animation utility classes ──────────────────────── */
+.anim-fade-up {
+  opacity: 0;
+  animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-fade-in {
+  opacity: 0;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+.anim-float {
+  animation: floatCard 5s ease-in-out infinite;
+}
+
+.anim-marquee {
+  animation: marqueeLeft 30s linear infinite;
+}
+
+/* Stagger delays */
+.delay-0   { animation-delay:   0ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* ── Special effects ────────────────────────────────── */
+.text-gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--gold)       0%,
+    var(--gold-light) 45%,
+    var(--gold)       100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerGold 4s linear infinite;
+}
+
+.teal-glow {
+  box-shadow:
+    0 0 50px rgba(232, 175, 90, 0.12),
+    0 0 100px rgba(232, 175, 90, 0.05),
+    0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Dot grid pattern */
+.dot-pattern {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+/* Warm radial glow overlay */
+.warm-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 55% at 50% -5%,
+    rgba(201, 133, 29, 0.07) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ── Accordion animation ────────────────────────────── */
+.accordion-content {
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease;
+  max-height: 0;
+  opacity: 0;
+}
+
+.accordion-content.open {
+  max-height: 500px;
+  opacity: 1;
 }
